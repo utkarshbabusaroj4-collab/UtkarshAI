@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEEPU.AI — Learn Without Limits</title>
+<meta name="description" content="TEEPU.AI learning dashboard prototype">
+<style>
+:root{--bg:#080b14;--panel:#101729;--panel2:#151f35;--line:#253452;--text:#eef3ff;--muted:#9aabc8;--blue:#3988ff;--purple:#925cff;--cyan:#42d9ed}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% 0%,#18234b 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:10px 14px;color:white;background:linear-gradient(100deg,var(--blue),var(--purple));font-weight:650}
+button.secondary{background:#1a2741;border:1px solid var(--line)}button.danger{background:#51263b}
+.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{padding:22px 16px;border-right:1px solid var(--line);background:#090f1d}
+.brand{font-size:23px;font-weight:850;letter-spacing:.5px}.brand span{color:var(--cyan)}.tag{color:var(--muted);font-size:12px;margin:3px 0 24px}
+.nav button{display:block;width:100%;text-align:left;margin:6px 0;background:transparent;color:#b9c8e2;border:1px solid transparent}.nav button.active,.nav button:hover{background:#17233c;border-color:#2b416a;color:white}
+.sidebottom{position:absolute;bottom:18px;color:var(--muted);font-size:12px}
+main{padding:28px;max-width:1450px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:26px}.eyebrow{color:var(--cyan);font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+h1{font-size:clamp(25px,4vw,38px);margin:5px 0}h2{font-size:21px;margin:0 0 14px}p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:linear-gradient(145deg,#121c30,#0e1525);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 12px 35px #0002}.metric{font-size:28px;font-weight:800;margin-top:8px}.muted{color:var(--muted)}.pill{display:inline-block;padding:5px 9px;border-radius:30px;background:#152b48;color:#91c9ff;font-size:12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.section{display:none}.section.active{display:block}.wide{grid-column:span 2}
+input,textarea,select{width:100%;background:#0a1221;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--text);margin:6px 0 13px}
+label{font-size:13px;color:#c8d5eb}textarea{min-height:100px;resize:vertical}.chatlog{height:300px;overflow:auto;background:#09111f;border:1px solid var(--line);border-radius:13px;padding:14px;margin:12px 0}
+.msg{padding:11px 13px;border-radius:12px;margin:8px 0;max-width:85%;white-space:pre-wrap}.user{background:#1c3762;margin-left:auto}.bot{background:#172239}.notice{border-left:3px solid #e5b34b;padding:10px 13px;background:#2a2418;color:#f5dfaa;border-radius:8px;margin:15px 0;font-size:13px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.footer{margin-top:28px;color:#71819f;font-size:12px}
+.light{--bg:#eef3fb;--panel:#fff;--panel2:#e5ecf7;--line:#cbd6e7;--text:#15213a;--muted:#52627d;background:var(--bg);color:var(--text)}.light .side{background:#fff}.light .card{background:#fff}.light input,.light textarea,.light select,.light .chatlog{background:#f7f9fd;color:#15213a}
+@media(max-width:850px){.app{grid-template-columns:1fr}.side{position:static;border-right:0;border-bottom:1px solid var(--line)}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;width:auto}.sidebottom{display:none}main{padding:18px}.grid{grid-template-columns:1fr 1fr}.wide{grid-column:span 2}}
+@media(max-width:560px){.grid,.row{grid-template-columns:1fr}.wide{grid-column:span 1}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand">TEEPU<span>.AI</span></div><div class="tag">YOUR AI LEARNING SPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="home">⌂ &nbsp; Dashboard</button>
+    <button data-page="teacher">✦ &nbsp; AI Teacher</button>
+    <button data-page="solver">▣ &nbsp; Question Solver</button>
+    <button data-page="practice">◈ &nbsp; Practice & Quiz</button>
+    <button data-page="courses">▤ &nbsp; Courses</button>
+    <button data-page="admin">⚙ &nbsp; Owner Control</button>
+  </nav>
+  <div class="sidebottom">Prototype v0.1 · Owner workspace</div>
+</aside>
+<main>
+  <header class="top">
+    <div><div class="eyebrow">Learn • Practice • Improve</div><h1 id="pageTitle">Welcome to TEEPU.AI</h1><div class="muted">A smarter place to understand every subject.</div></div>
+    <div class="actions"><button class="secondary" id="themeBtn">☼ Toggle theme</button><span class="pill">Prototype</span></div>
+  </header>
+
+  <section id="home" class="section active">
+    <div class="grid">
+      <div class="card"><div class="muted">Learning modes</div><div class="metric">06</div><p>Teacher, solver, practice, quiz, courses and owner tools.</p></div>
+      <div class="card"><div class="muted">Languages</div><div class="metric">HI + EN</div><p>Designed for simple Hindi and English explanations.</p></div>
+      <div class="card"><div class="muted">Learning range</div><div class="metric">All levels</div><p>School foundations through competitive-exam preparation.</p></div>
+      <div class="card wide"><span class="pill">START HERE</span><h2 style="margin-top:12px">What would you like to learn today?</h2><p>Ask a question, practise a topic, or explore your courses.</p><div class="actions"><button onclick="showPage('teacher')">Ask AI Teacher</button><button class="secondary" onclick="showPage('practice')">Start practice</button></div></div>
+      <div class="card"><h2>Study tip</h2><p>Try solving a question yourself first, then compare your method with the explanation.</p></div>
+    </div>
+  </section>
+
+  <section id="teacher" class="section">
+    <div class="card"><h2>AI Teacher</h2><p>Enter a topic or doubt. This starter version demonstrates the interface; connect an AI backend to enable real answers.</p>
+      <div id="chatlog" class="chatlog"><div class="msg bot">Hello! I’m the TEEPU.AI demo assistant. Ask a study question to test this interface.</div></div>
+      <label for="question">Your question</label><textarea id="question" placeholder="Example: Explain photosynthesis in simple Hindi..."></textarea>
+      <div class="actions"><button id="sendBtn">Send question</button><button class="secondary" id="clearChat">Clear chat</button></div>
+      <div class="notice">Demo only: no real AI request is sent and no answer is generated by an AI model yet.</div>
+    </div>
+  </section>
+
+  <section id="solver" class="section">
+    <div class="card"><h2>Question Solver</h2><p>Use this area as the future photo/text question-solving workspace.</p>
+      <label>Paste your question</label><textarea placeholder="Type or paste your question here..."></textarea>
+      <label>Subject</label><select><option>Mathematics</option><option>Science</option><option>English</option><option>Social Science</option><option>Computer</option><option>Other</option></select>
+      <label>Answer style</label><select><option>Step-by-step</option><option>Short answer</option><option>Detailed explanation</option><option>Multiple methods</option></select>
+      <button onclick="alert('Connect a secure AI backend to activate question solving.')">Solve (demo)</button>
+      <div class="notice">Photo upload, voice input and actual AI solving require backend/API integration and are not active in this static prototype.</div>
+    </div>
+  </section>
+
+  <section id="practice" class="section">
+    <div class="grid">
+      <div class="card"><h2>Quick Quiz</h2><p>Which planet is known as the Red Planet?</p><div class="actions"><button class="secondary" onclick="quiz('Earth')">Earth</button><button class="secondary" onclick="quiz('Mars')">Mars</button><button class="secondary" onclick="quiz('Venus')">Venus</button></div><p id="quizResult" aria-live="polite"></p></div>
+      <div class="card"><h2>Practice modes</h2><p>Build chapter tests, timed mock tests and adaptive question sets here.</p><span class="pill">Coming in backend phase</span></div>
+      <div class="card"><h2>Performance</h2><p>Accuracy, weak topics and improvement charts will appear after user accounts and test storage are connected.</p></div>
+    </div>
+  </section>
+
+  <section id="courses" class="section">
+    <div class="grid">
+      <div class="card"><h2>Mathematics</h2><p>Concepts, examples, proofs and practice.</p></div>
+      <div class="card"><h2>Science</h2><p>Physics, Chemistry and Biology learning paths.</p></div>
+      <div class="card"><h2>Languages</h2><p>Hindi, English and communication skills.</p></div>
+      <div class="card"><h2>Social Science</h2><p>History, Geography, Civics and Economics.</p></div>
+      <div class="card"><h2>Computer</h2><p>Digital literacy, programming and technology.</p></div>
+      <div class="card"><h2>Competitive preparation</h2><p>Olympiad, JEE and NEET study pathways.</p></div>
+    </div>
+  </section>
+
+  <section id="admin" class="section">
+    <div class="card"><span class="pill">LOCAL DEMO SETTINGS</span><h2 style="margin-top:12px">Owner Control Center</h2>
+      <div class="notice">This is not a secure owner login. Do not publish private admin controls or store passwords/API keys in this HTML. Real owner authentication must be implemented on a server before production.</div>
+      <div class="row">
+        <div><label>Website title</label><input id="siteName" value="TEEPU.AI"></div>
+        <div><label>Announcement banner</label><input id="announcement" placeholder="Write a message for learners"></div>
+      </div>
+      <label>Homepage welcome text</label><textarea id="welcomeText">A smarter place to understand every subject.</textarea>
+      <div class="actions"><button id="saveSettings">Save local preview</button><button class="secondary" id="resetSettings">Reset preview</button></div>
+      <p id="saveStatus" aria-live="polite"></p>
+    </div>
+    <div class="grid" style="margin-top:15px">
+      <div class="card"><h2>Website & App</h2><p>Manage shared content through a future central backend.</p></div>
+      <div class="card"><h2>AI configuration</h2><p>Provider keys must stay on the server, never in browser code.</p></div>
+      <div class="card"><h2>Publishing</h2><p>Preview changes, then publish after owner confirmation.</p></div>
+    </div>
+  </section>
+  <div class="footer">TEEPU.AI starter prototype. Static frontend only; no real accounts, cloud database, AI engine, payment system or Android package included.</div>
+</main>
+</div>
+<script>
+const titles={home:"Welcome to TEEPU.AI",teacher:"AI Teacher",solver:"AI Question Solver",practice:"Practice & Quiz",courses:"Courses",admin:"Owner Control Center"};
+function showPage(name){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('pageTitle').textContent=titles[name]||"TEEPU.AI";window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('themeBtn').addEventListener('click',()=>document.body.classList.toggle('light'));
+document.getElementById('sendBtn').addEventListener('click',()=>{const q=document.getElementById('question');if(!q.value.trim())return;const log=document.getElementById('chatlog');const m=document.createElement('div');m.className='msg user';m.textContent=q.value;log.appendChild(m);const a=document.createElement('div');a.className='msg bot';a.textContent='Demo response: connect a secure AI backend to generate a real, verified explanation.';log.appendChild(a);q.value='';log.scrollTop=log.scrollHeight});
+document.getElementById('clearChat').addEventListener('click',()=>document.getElementById('chatlog').innerHTML='<div class="msg bot">Chat cleared. Ask a new study question.</div>');
+function quiz(answer){document.getElementById('quizResult').textContent=answer==='Mars'?'Correct! Mars is known as the Red Planet.':'Not quite. The correct answer is Mars.'}
+const defaults={siteName:'TEEPU.AI',announcement:'',welcomeText:'A smarter place to understand every subject.'};
+document.getElementById('saveSettings').addEventListener('click',()=>{const v={siteName:document.getElementById('siteName').value,announcement:document.getElementById('announcement').value,welcomeText:document.getElementById('welcomeText').value};localStorage.setItem('teepu-preview-settings',JSON.stringify(v));document.getElementById('saveStatus').textContent='Saved in this browser only. Not published online.';document.querySelector('.brand').innerHTML=(v.siteName||'TEEPU.AI').replace('.AI','<span>.AI</span>');document.querySelector('#home .wide p').textContent=v.welcomeText});
+document.getElementById('resetSettings').addEventListener('click',()=>{localStorage.removeItem('teepu-preview-settings');document.getElementById('siteName').value=defaults.siteName;document.getElementById('announcement').value=defaults.announcement;document.getElementById('welcomeText').value=defaults.welcomeText;document.getElementById('saveStatus').textContent='Preview settings reset.'});
+try{const v=JSON.parse(localStorage.getItem('teepu-preview-settings')||'null');if(v){document.getElementById('siteName').value=v.siteName||defaults.siteName;document.getElementById('announcement').value=v.announcement||'';document.getElementById('welcomeText').value=v.welcomeText||defaults.welcomeText;}}catch(e){}
+</script>
+</body>
+</html>
